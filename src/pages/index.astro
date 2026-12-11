@@ -1,0 +1,300 @@
+---
+import Base from '../layouts/Base.astro';
+import PreviewMetangy from '../components/PreviewMetangy.astro';
+import PreviewVitar from '../components/PreviewVitar.astro';
+import { href } from '../lib/url';
+import { site, projects, stack, principles, timeline } from '../data/site';
+
+const previews: Record<string, any> = {
+  metangy: PreviewMetangy,
+  'vitar-edit': PreviewVitar,
+};
+
+const origin = (Astro.site ?? new URL('https://tangydust.netlify.app')).origin;
+
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Projects by tangydust',
+  itemListElement: projects.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: p.name,
+    description: p.summary,
+    url: `${origin}${href(`/projects/${p.slug}`)}`,
+  })),
+};
+---
+
+<Base
+  title="tangydust — 14-year-old developer building free software"
+  description="I'm tangydust (Nirvan), a 14-year-old self-taught developer in India. I build free web apps on my own: Metangy, an AI health assistant in 50+ languages, and Vitar Edit, a browser video editor with no watermark."
+  jsonLd={[itemList]}
+>
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy reveal">
+        <span class="eyebrow">14 · India · building in public</span>
+
+        <h1>Free software,<br />built by a<br /><span class="italic-accent">14-year-old.</span></h1>
+
+        <p class="hero__sub">
+          I'm <strong>tangydust</strong> — Nirvan. I design, write and ship web apps on my own,
+          mostly after school. Two are live right now: an AI health assistant that answers in
+          50+ languages, and a video editor that runs in a browser tab.
+        </p>
+
+        <div class="hero__cta">
+          <a class="btn" href={href('/#work')}>
+            See the work
+            <svg class="btn__arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"
+              ><path
+                d="M5 12h14M13 6l6 6-6 6"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"></path></svg
+            >
+          </a>
+          <a class="btn btn--ghost" href={href('/about')}>About me</a>
+        </div>
+
+        <div class="hero__badges">
+          <span class="chip"><span class="chip__dot"></span>2 apps live</span>
+          <span class="chip">No ads, ever</span>
+          <span class="chip">All code on GitHub</span>
+        </div>
+      </div>
+
+      <div class="hero__visual reveal">
+        <div class="hero__window-a">
+          <PreviewVitar />
+        </div>
+        <div class="hero__window-b">
+          <PreviewMetangy />
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="stats reveal">
+        <div class="stat">
+          <div class="stat__value">14</div>
+          <div class="stat__label">Years old</div>
+        </div>
+        <div class="stat">
+          <div class="stat__value">2</div>
+          <div class="stat__label">Apps shipped and live</div>
+        </div>
+        <div class="stat">
+          <div class="stat__value">50+</div>
+          <div class="stat__label">Languages supported</div>
+        </div>
+        <div class="stat">
+          <div class="stat__value">167</div>
+          <div class="stat__label">Health topics curated</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      {
+        [...stack, ...stack].map((s) => (
+          <span class="marquee__item">{s}</span>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- ============ WORK ============ -->
+  <section class="section" id="work">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Selected work</span>
+          <h2 class="h2" style="margin-top:0.8rem">Two things,<br />built properly.</h2>
+        </div>
+        <p>
+          Both are free, both work on a phone, and neither one asks you to make an account
+          before it does anything useful.
+        </p>
+      </div>
+
+      <div class="work">
+        {
+          projects.map((p, i) => {
+            const Preview = previews[p.slug];
+            return (
+              <article
+                class="project-card reveal"
+                style={`--card-glow:${p.accentSoft}`}
+              >
+                <div class="project-card__body">
+                  <span class="project-card__index">
+                    {String(i + 1).padStart(2, '0')} — {p.kicker}
+                  </span>
+                  <h3 class="project-card__title">{p.name}</h3>
+                  <p class="project-card__tagline">{p.summary}</p>
+                  <div class="project-card__meta">
+                    <span class="tag">{p.status}</span>
+                    <span class="tag">{p.year}</span>
+                    {p.stats.slice(0, 2).map((s) => (
+                      <span class="tag">
+                        {s.value} {s.label.toLowerCase()}
+                      </span>
+                    ))}
+                  </div>
+                  <div class="project-card__links">
+                    <a class="btn btn--sm" href={href(`/projects/${p.slug}`)}>
+                      Read the case study
+                    </a>
+                    <a
+                      class="btn btn--ghost btn--sm"
+                      href={p.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Open live site
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true"
+                        ><path
+                          d="M7 17 17 7M17 7H9M17 7v8"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"></path></svg
+                      >
+                    </a>
+                  </div>
+                </div>
+
+                <div class="project-card__visual">
+                  <Preview />
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRINCIPLES ============ -->
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">How I build</span>
+          <h2 class="h2" style="margin-top:0.8rem">Four rules<br />I don't break.</h2>
+        </div>
+        <p>
+          Every project gets judged against these before it ships. If a feature can only exist
+          behind a paywall or a login, it doesn't exist yet.
+        </p>
+      </div>
+
+      <div class="features reveal">
+        {
+          principles.map((p, i) => (
+            <div class="feature">
+              <span class="feature__num">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{p.title}</h3>
+              <p>{p.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT + TIMELINE ============ -->
+  <section class="section">
+    <div class="container split">
+      <div class="reveal">
+        <span class="eyebrow">The short version</span>
+        <h2 class="h2" style="margin-top:0.8rem">
+          Started at thirteen.<br />Still going.
+        </h2>
+        <div class="prose" style="margin-top:1.5rem">
+          <p>
+            I'm Nirvan, and I go by <strong>tangydust</strong> online. I learned to code from
+            documentation, other people's source code and a lot of things breaking in ways I
+            didn't expect.
+          </p>
+          <p>
+            I don't have a team, a company or a budget. What I do have is time after school, a
+            laptop, and a fairly stubborn belief that software for everyday people should not
+            cost money or ask for their data first.
+          </p>
+          <p>
+            Everything I build is public on GitHub. When something ships, it goes live — not
+            when it's perfect, but when it's genuinely useful.
+          </p>
+        </div>
+        <div style="margin-top:1.6rem">
+          <a class="btn btn--ghost btn--sm" href={href('/about')}>
+            More about me
+            <svg class="btn__arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"
+              ><path
+                d="M5 12h14M13 6l6 6-6 6"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"></path></svg
+            >
+          </a>
+        </div>
+      </div>
+
+      <div class="timeline reveal">
+        {
+          timeline.map((t) => (
+            <div class="timeline__item">
+              <span class="timeline__when">{t.when}</span>
+              <h3 class="timeline__title">{t.title}</h3>
+              <p class="timeline__body">{t.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="cta reveal">
+        <span class="eyebrow" style="justify-content:center">Get in touch</span>
+        <h2 style="margin-top:1rem">Got a problem worth<br />solving with code?</h2>
+        <p>
+          I'm open to questions, feedback and ideas — especially from people who found a bug,
+          or who want a tool that doesn't exist yet.
+        </p>
+        <div class="cta__actions">
+          <a class="btn" href={`mailto:${site.email}`}>
+            Email me
+            <svg class="btn__arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"
+              ><path
+                d="M5 12h14M13 6l6 6-6 6"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"></path></svg
+            >
+          </a>
+          <a
+            class="btn btn--ghost"
+            href={site.github}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub profile
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

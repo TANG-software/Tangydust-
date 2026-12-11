@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/url';
+---
+
+<Base
+  title="Page not found — tangydust"
+  description="That page doesn't exist. Head back to the home page to see the projects."
+  noindex={true}
+>
+  <section class="notfound container">
+    <div>
+      <h1>404</h1>
+      <p class="lead" style="margin:1.2rem auto 0">
+        This page doesn't exist — or it moved while you weren't looking.
+      </p>
+      <div class="cta__actions">
+        <a class="btn" href={href('/')}>Back to home</a>
+        <a class="btn btn--ghost" href={href('/#work')}>See the work</a>
+      </div>
+    </div>
+  </section>
+</Base>

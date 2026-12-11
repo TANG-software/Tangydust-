@@ -1,0 +1,224 @@
+---
+import Base from '../../layouts/Base.astro';
+import PreviewMetangy from '../../components/PreviewMetangy.astro';
+import PreviewVitar from '../../components/PreviewVitar.astro';
+import { href } from '../../lib/url';
+import { projects, site } from '../../data/site';
+import type { Project } from '../../data/site';
+
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const previews: Record<string, any> = { metangy: PreviewMetangy, 'vitar-edit': PreviewVitar };
+const Preview = previews[project.slug];
+
+const origin = (Astro.site ?? new URL('https://tangydust.netlify.app')).origin;
+const canonical = `${origin}${href(`/projects/${project.slug}`)}`;
+const other = projects.find((p) => p.slug !== project.slug)!;
+
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': project.category,
+  name: project.name,
+  url: project.url,
+  description: project.summary,
+  applicationCategory: project.category,
+  operatingSystem: 'Web browser (Android, iPhone, Desktop)',
+  inLanguage: 'en',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+  author: {
+    '@type': 'Person',
+    name: site.realName,
+    alternateName: site.name,
+    url: `${origin}${href('/')}`,
+  },
+  featureList: project.features.map((f) => f.title),
+};
+
+const breadcrumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}${href('/')}` },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: project.name,
+      item: canonical,
+    },
+  ],
+};
+
+const title = `${project.name} — ${project.tagline.replace(/\.$/, '')} | tangydust`;
+---
+
+<Base
+  title={title}
+  description={project.summary}
+  type="article"
+  image={project.ogImage}
+  jsonLd={[appSchema, breadcrumbs]}
+>
+  <article>
+    <section class="project-hero">
+      <div class="container">
+        <a class="back-link" href={href('/#work')}>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"
+            ><path
+              d="M19 12H5M11 18l-6-6 6-6"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path></svg
+          >
+          All work
+        </a>
+
+        <h1 class="reveal">{project.name}</h1>
+        <p class="project-hero__tagline reveal">{project.tagline}</p>
+
+        <div class="project-hero__actions reveal">
+          <a class="btn" href={project.url} target="_blank" rel="noopener noreferrer">
+            Open {project.name}
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"
+              ><path
+                d="M7 17 17 7M17 7H9M17 7v8"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"></path></svg
+          >
+          </a>
+          <a class="btn btn--ghost" href={href('/#contact')}>Ask me about it</a>
+        </div>
+
+        <dl class="meta-grid meta-grid--6 reveal">
+          <div>
+            <dt>Status</dt>
+            <dd>{project.status}</dd>
+          </div>
+          <div>
+            <dt>Launched</dt>
+            <dd>{project.year}</dd>
+          </div>
+          <div>
+            <dt>Type</dt>
+            <dd>{project.kicker}</dd>
+          </div>
+          <div>
+            <dt>Built by</dt>
+            <dd>Solo — {site.name}</dd>
+          </div>
+          <div>
+            <dt>Price</dt>
+            <dd>Free</dd>
+          </div>
+          <div>
+            <dt>Platform</dt>
+            <dd>Any browser</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="reveal preview-frame" style={`--card-glow:${project.accentSoft}`}>
+          <Preview />
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="stat-row reveal">
+          {
+            project.stats.map((s) => (
+              <div>
+                <div class="stat-row__value">{s.value}</div>
+                <div class="stat-row__label">{s.label}</div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split">
+        <div class="reveal">
+          <span class="eyebrow">The story</span>
+          <h2 class="h2" style="margin-top:0.8rem">Why it exists</h2>
+        </div>
+        <div class="prose reveal">
+          {project.story.map((para) => <p>{para}</p>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">What it does</span>
+            <h2 class="h2" style="margin-top:0.8rem">Inside {project.name}</h2>
+          </div>
+          <p>{project.summary}</p>
+        </div>
+
+        <div class="features reveal">
+          {
+            project.features.map((f, i) => (
+              <div class="feature">
+                <span class="feature__num">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{f.title}</h3>
+                <p>{f.body}</p>
+              </div>
+            ))
+          }
+        </div>
+
+        {
+          project.notice && (
+            <p class="notice reveal" style="margin-top:1.6rem">
+              {project.notice}
+            </p>
+          )
+        }
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta reveal">
+          <span class="eyebrow" style="justify-content:center">Try it yourself</span>
+          <h2 style="margin-top:1rem">{project.name} is free.<br />No account needed.</h2>
+          <p>Open it in a browser tab and see for yourself — nothing to install, nothing to sign up for.</p>
+          <div class="cta__actions">
+            <a class="btn" href={project.url} target="_blank" rel="noopener noreferrer">
+              Launch {project.name}
+              <svg class="btn__arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"
+                ><path
+                  d="M7 17 17 7M17 7H9M17 7v8"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"></path></svg
+              >
+            </a>
+            <a class="btn btn--ghost" href={href(`/projects/${other.slug}`)}>
+              Next: {other.name}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+</Base>

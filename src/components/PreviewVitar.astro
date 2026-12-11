@@ -1,0 +1,219 @@
+---
+// CSS-drawn mock of the Vitar Edit editor window.
+// No images: keeps the page instant to load and sharp on every screen.
+const url = 'vitar-edit.onrender.com';
+---
+
+<div class="mock mock--vitar">
+  <div class="window__bar">
+    <span class="window__dot"></span>
+    <span class="window__dot"></span>
+    <span class="window__dot"></span>
+    <span class="window__url">{url}</span>
+  </div>
+
+  <div class="mock__body">
+    <div class="v-toolbar">
+      <span class="v-tool">Cut</span>
+      <span class="v-tool">Text</span>
+      <span class="v-tool">Captions</span>
+      <span class="v-tool">Audio</span>
+      <span class="v-tool v-tool--accent">Export 1080p</span>
+    </div>
+
+    <div class="v-stage">
+      <div class="v-frame">
+        <span class="v-play" aria-hidden="true"></span>
+      </div>
+      <div class="v-time">00:04:12 / 00:11:38</div>
+    </div>
+
+    <div class="v-timeline">
+      <div class="v-ruler">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="v-track">
+        <span class="v-clip v-clip--a" style="width:38%"></span>
+        <span class="v-clip v-clip--b" style="width:22%"></span>
+        <span class="v-clip v-clip--a" style="width:28%"></span>
+      </div>
+      <div class="v-track">
+        <span class="v-clip v-clip--c" style="width:26%"></span>
+        <span class="v-clip v-clip--c" style="width:44%"></span>
+      </div>
+      <div class="v-track v-track--audio">
+        <span class="v-wave" style="width:64%"></span>
+      </div>
+      <div class="v-playhead"></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .mock {
+    width: 100%;
+    border-radius: 16px;
+    border: 1px solid var(--line-2);
+    background: linear-gradient(180deg, #15121b, #0c0a11);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    font-size: clamp(9px, 1.05vw, 12px);
+  }
+
+  .mock__body {
+    padding: 0.85em;
+    display: grid;
+    gap: 0.7em;
+  }
+
+  .v-toolbar {
+    display: flex;
+    gap: 0.4em;
+    align-items: center;
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+
+  .v-tool {
+    font-size: 0.78em;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 0.22em 0.55em;
+    white-space: nowrap;
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .v-tool--accent {
+    margin-left: auto;
+    color: #150e08;
+    background: linear-gradient(135deg, var(--dust), var(--dust-deep));
+    border-color: transparent;
+    font-weight: 600;
+  }
+
+  .v-stage {
+    position: relative;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(120% 120% at 30% 10%, rgba(243, 169, 92, 0.18), transparent 60%),
+      linear-gradient(160deg, #221a24, #100d16);
+    aspect-ratio: 16 / 8.2;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+
+  .v-frame {
+    width: 34%;
+    aspect-ratio: 16 / 9;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: linear-gradient(150deg, rgba(154, 140, 255, 0.3), rgba(243, 169, 92, 0.22));
+    display: grid;
+    place-items: center;
+  }
+
+  .v-play {
+    width: 0;
+    height: 0;
+    border-left: 0.75em solid rgba(255, 255, 255, 0.9);
+    border-top: 0.5em solid transparent;
+    border-bottom: 0.5em solid transparent;
+    margin-left: 0.15em;
+  }
+
+  .v-time {
+    position: absolute;
+    right: 0.6em;
+    bottom: 0.5em;
+    font-family: var(--font-mono);
+    font-size: 0.66em;
+    color: rgba(255, 255, 255, 0.6);
+    letter-spacing: 0.04em;
+  }
+
+  .v-timeline {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0.5em 0.55em 0.6em;
+    background: rgba(255, 255, 255, 0.02);
+    display: grid;
+    gap: 0.38em;
+  }
+
+  .v-ruler {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 0.15em;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .v-ruler span {
+    width: 1px;
+    height: 0.35em;
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .v-track {
+    display: flex;
+    gap: 0.3em;
+    height: 1.15em;
+  }
+
+  .v-clip {
+    border-radius: 3px;
+    display: block;
+    height: 100%;
+  }
+
+  .v-clip--a {
+    background: linear-gradient(90deg, rgba(243, 169, 92, 0.85), rgba(224, 113, 63, 0.85));
+  }
+
+  .v-clip--b {
+    background: linear-gradient(90deg, rgba(154, 140, 255, 0.8), rgba(122, 108, 224, 0.8));
+  }
+
+  .v-clip--c {
+    background: linear-gradient(90deg, rgba(95, 227, 182, 0.62), rgba(60, 180, 145, 0.62));
+  }
+
+  .v-wave {
+    height: 100%;
+    border-radius: 3px;
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgba(154, 140, 255, 0.55) 0 2px,
+      transparent 2px 5px
+    );
+    border: 1px solid rgba(154, 140, 255, 0.28);
+  }
+
+  .v-track--audio {
+    height: 0.95em;
+  }
+
+  .v-playhead {
+    position: absolute;
+    left: 41%;
+    top: 0.4em;
+    bottom: 0.4em;
+    width: 1px;
+    background: var(--dust);
+    box-shadow: 0 0 8px rgba(243, 169, 92, 0.9);
+  }
+
+  .v-playhead::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -3px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--dust);
+  }
+</style>

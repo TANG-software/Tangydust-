@@ -1,0 +1,126 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/url';
+import { site } from '../data/site';
+
+const facts = [
+  { k: 'Name', v: 'Nirvan' },
+  { k: 'Handle', v: 'tangydust' },
+  { k: 'Age', v: '14' },
+  { k: 'Based in', v: 'India' },
+  { k: 'Started coding', v: 'Age 13' },
+  { k: 'Team size', v: 'One' },
+  { k: 'Funding', v: 'None' },
+  { k: 'Pricing', v: 'Free' },
+];
+---
+
+<Base
+  title="About tangydust — Nirvan, a 14-year-old self-taught developer"
+  description="Nirvan (tangydust) is a 14-year-old self-taught developer in India. He builds free web apps on his own — Metangy, a multilingual AI health assistant, and Vitar Edit, a browser video editor."
+  type="profile"
+>
+  <section class="project-hero">
+    <div class="container">
+      <span class="eyebrow">About</span>
+      <h1 class="reveal">The person<br />behind the dust.</h1>
+      <p class="project-hero__tagline reveal">
+        I'm Nirvan. I write software that people can use for free, on the phone they already
+        own, in the language they already speak.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <dl class="meta-grid meta-grid--8 reveal">
+        {
+          facts.map((f) => (
+            <div>
+              <dt>{f.k}</dt>
+              <dd>{f.v}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="reveal">
+        <span class="eyebrow">The long version</span>
+        <h2 class="h2" style="margin-top:0.8rem">How this started</h2>
+      </div>
+      <div class="prose reveal">
+        <p>
+          I started coding at thirteen, the way most people do now — with a tutorial, a broken
+          build and no idea why. What kept me going was the moment something finally worked and
+          a stranger could use it.
+        </p>
+        <p>
+          My first serious project was <strong>Metangy</strong>, an AI health assistant. The
+          idea came from watching people around me struggle with health information that was
+          only written in English, in words meant for doctors. Six months later it was live in
+          50+ languages, including all 22 official Indian languages.
+        </p>
+        <p>
+          Then came <strong>Vitar Edit</strong> — a video editor that runs entirely in a browser
+          tab. Every free editor I tried wanted an account, an upload and a watermark. So I
+          built one that wants none of those things, and keeps your footage on your own device.
+        </p>
+        <p>
+          I work alone. No team, no funding, no office. Most of the code gets written after
+          school, on weekends, and in the gaps between everything else. It's slower than having
+          a company behind you — but it means every decision is mine, and nothing ships that I
+          wouldn't use myself.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container split">
+      <div class="reveal">
+        <span class="eyebrow">What I believe</span>
+        <h2 class="h2" style="margin-top:0.8rem">Software should<br />be a public good.</h2>
+      </div>
+      <div class="prose reveal">
+        <p>
+          The most useful software in the world is the software nobody can charge for — the
+          thing that helps you read a lab report, or cut a video for a school project, without
+          a credit card and a monthly plan.
+        </p>
+        <p>
+          I'm not against people making money from software. I'm against the assumption that
+          useful things must be paid for, and that your data is the price of entry. So I build
+          the other kind: free, private, and honest about what it can't do.
+        </p>
+        <p>
+          <strong>Metangy</strong> will tell you it isn't a doctor. <strong>Vitar Edit</strong>{' '}
+          will tell you your footage never leaves your device. That honesty is the feature I'm
+          proudest of.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta reveal">
+        <span class="eyebrow" style="justify-content:center">Say hello</span>
+        <h2 style="margin-top:1rem">Questions, bugs,<br />or just curious?</h2>
+        <p>
+          I answer email myself. If you found something broken or want a tool that doesn't
+          exist yet, that's the best kind of message to send.
+        </p>
+        <div class="cta__actions">
+          <a class="btn" href={`mailto:${site.email}`}>
+            {site.email}
+          </a>
+          <a class="btn btn--ghost" href={href('/#work')}>See the work</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

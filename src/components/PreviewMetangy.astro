@@ -1,0 +1,210 @@
+---
+// CSS-drawn mock of the Metangy assistant window.
+// The multilingual message is real Devanagari — the point of the product.
+const url = 'medi-ai-zrn6.onrender.com';
+---
+
+<div class="mock mock--metangy">
+  <div class="window__bar">
+    <span class="window__dot"></span>
+    <span class="window__dot"></span>
+    <span class="window__dot"></span>
+    <span class="window__url">{url}</span>
+  </div>
+
+  <div class="mock__body">
+    <div class="m-head">
+      <span class="m-logo" aria-hidden="true">M</span>
+      <span class="m-name">Metangy</span>
+      <span class="m-lang">हिन्दी</span>
+    </div>
+
+    <div class="m-thread">
+      <p class="m-bubble m-bubble--user" lang="hi">मुझे दो दिन से बुख़ार है।</p>
+      <div class="m-bubble m-bubble--ai">
+        <p lang="hi">बुख़ार के कई कारण हो सकते हैं — वायरल, संक्रमण, या कुछ और।</p>
+        <p lang="hi">अगर बुख़ार तीन दिन से ज़्यादा रहे, तो डॉक्टर से मिलें।</p>
+        <div class="m-source">
+          <span class="m-dot"></span>
+          <span>General information, not a diagnosis</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="m-chips">
+      <span class="m-chip is-on" lang="hi">हिन्दी</span>
+      <span class="m-chip" lang="ta">தமிழ்</span>
+      <span class="m-chip" lang="bn">বাংলা</span>
+      <span class="m-chip">English</span>
+      <span class="m-chip m-chip--more">+46</span>
+    </div>
+
+    <div class="m-input">
+      <span>किसी भी भाषा में पूछें…</span>
+      <span class="m-send" aria-hidden="true">↑</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .mock {
+    width: 100%;
+    border-radius: 16px;
+    border: 1px solid var(--line-2);
+    background: linear-gradient(180deg, #131a1a, #0b0f11);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    font-size: clamp(9px, 1.02vw, 11.5px);
+  }
+
+  .mock__body {
+    padding: 0.9em;
+    display: grid;
+    gap: 0.7em;
+  }
+
+  .m-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+  }
+
+  .m-logo {
+    width: 1.9em;
+    height: 1.9em;
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    font-size: 0.85em;
+    font-weight: 700;
+    color: #06231b;
+    background: linear-gradient(140deg, var(--mint), #37c79a);
+    flex: none;
+  }
+
+  .m-name {
+    font-size: 0.95em;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .m-lang {
+    margin-left: auto;
+    font-size: 0.72em;
+    color: var(--mint);
+    border: 1px solid rgba(95, 227, 182, 0.32);
+    background: rgba(95, 227, 182, 0.09);
+    padding: 0.15em 0.55em;
+    border-radius: 999px;
+  }
+
+  .m-thread {
+    display: grid;
+    gap: 0.55em;
+  }
+
+  .m-bubble {
+    margin: 0;
+    font-size: 0.84em;
+    line-height: 1.5;
+    padding: 0.6em 0.75em;
+    border-radius: 10px;
+    max-width: 88%;
+  }
+
+  .m-bubble--user {
+    justify-self: end;
+    background: linear-gradient(135deg, rgba(95, 227, 182, 0.2), rgba(95, 227, 182, 0.1));
+    border: 1px solid rgba(95, 227, 182, 0.26);
+    color: #eafff8;
+    border-bottom-right-radius: 3px;
+  }
+
+  .m-bubble--ai {
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid var(--line);
+    border-bottom-left-radius: 3px;
+    display: grid;
+    gap: 0.4em;
+  }
+
+  .m-bubble--ai p {
+    margin: 0;
+    color: rgba(246, 241, 234, 0.86);
+  }
+
+  .m-source {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    font-family: var(--font-mono);
+    font-size: 0.66em;
+    letter-spacing: 0.02em;
+    color: var(--muted-2);
+    border-top: 1px solid var(--line);
+    padding-top: 0.4em;
+  }
+
+  .m-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--mint);
+    flex: none;
+  }
+
+  .m-chips {
+    display: flex;
+    gap: 0.35em;
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+
+  .m-chip {
+    font-size: 0.72em;
+    padding: 0.2em 0.55em;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .m-chip.is-on {
+    color: #06231b;
+    background: var(--mint);
+    border-color: transparent;
+    font-weight: 600;
+  }
+
+  .m-chip--more {
+    font-family: var(--font-mono);
+    font-size: 0.66em;
+    color: var(--muted-2);
+  }
+
+  .m-input {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5em;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.4em 0.45em 0.4em 0.85em;
+    background: rgba(255, 255, 255, 0.03);
+    font-size: 0.8em;
+    color: var(--muted-2);
+  }
+
+  .m-send {
+    width: 1.7em;
+    height: 1.7em;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--mint);
+    color: #06231b;
+    font-size: 0.9em;
+    font-weight: 700;
+    flex: none;
+  }
+</style>

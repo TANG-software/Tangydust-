@@ -1,0 +1,62 @@
+---
+import { href } from '../lib/url';
+import { site } from '../data/site';
+
+const current = Astro.url.pathname;
+
+const links = [
+  { label: 'Work', to: href('/#work') },
+  { label: 'About', to: href('/about') },
+  { label: 'Contact', to: href('/#contact') },
+];
+---
+
+<header class="site-header" id="siteHeader">
+  <div class="container header__inner">
+    <a class="brand" href={href('/')} aria-label={`${site.name} — home`}>
+      <span class="brand__mark" aria-hidden="true">t</span>
+      <span>tangydust</span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      {
+        links.map((l) => (
+          <a href={l.to} aria-current={current === l.to ? 'page' : undefined}>
+            {l.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="header__actions">
+      <a
+        class="btn btn--ghost btn--sm"
+        href={site.github}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"
+          ><path
+            d="M7 17 17 7M17 7H9M17 7v8"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path></svg
+        >
+      </a>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  (() => {
+    const header = document.getElementById('siteHeader');
+    if (!header) return;
+    const onScroll = () => {
+      header.dataset.scrolled = window.scrollY > 12 ? 'true' : 'false';
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  })();
+</script>

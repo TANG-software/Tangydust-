@@ -1,0 +1,52 @@
+---
+import { href } from '../lib/url';
+import { site, projects } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href={href('/')}>
+          <span class="brand__mark" aria-hidden="true">t</span>
+          <span>tangydust</span>
+        </a>
+        <p class="footer__note">
+          Free software built by one 14-year-old, mostly after school. No ads, no
+          paywalls, no data harvesting.
+        </p>
+      </div>
+
+      <div class="footer__links">
+        <div class="footer__col">
+          <h4>Work</h4>
+          {
+            projects.map((p) => (
+              <a href={href(`/projects/${p.slug}`)}>{p.name}</a>
+            ))
+          }
+        </div>
+
+        <div class="footer__col">
+          <h4>Site</h4>
+          <a href={href('/')}>Home</a>
+          <a href={href('/about')}>About</a>
+          <a href={href('/#contact')}>Contact</a>
+        </div>
+
+        <div class="footer__col">
+          <h4>Elsewhere</h4>
+          <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href={`mailto:${site.email}`}>Email</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© {year} {site.name} · Nirvan · {site.location}</span>
+      <span>Built with Astro · Hosted free</span>
+    </div>
+  </div>
+</footer>
