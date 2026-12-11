@@ -2,8 +2,14 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 // Primary public URL — used for canonical links, sitemap and OG tags.
-const SITE_URL = process.env.SITE_URL || 'https://tangydust.netlify.app';
-// '/Tangydust/' on GitHub Pages, '/' on Netlify.
+// Render injects RENDER_EXTERNAL_URL at build time, so the canonical URL is
+// correct automatically on the first deploy. Override with SITE_URL for a
+// custom domain.
+const SITE_URL =
+  process.env.SITE_URL ||
+  process.env.RENDER_EXTERNAL_URL ||
+  'https://tangydust.onrender.com';
+// '/Tangydust/' on GitHub Pages, '/' on Render and Netlify.
 const BASE_PATH = process.env.BASE_PATH || '/';
 
 export default defineConfig({

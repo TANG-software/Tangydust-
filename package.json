@@ -11,6 +11,9 @@
     "preview": "astro preview",
     "astro": "astro"
   },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "astro": "^5.0.0",
     "@astrojs/sitemap": "^3.2.0"

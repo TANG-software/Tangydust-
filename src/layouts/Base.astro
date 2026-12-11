@@ -25,7 +25,7 @@ const {
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const origin = (Astro.site ?? new URL('https://tangydust.netlify.app')).origin;
+const origin = (Astro.site ?? new URL('https://tangydust.onrender.com')).origin;
 const ogImage = image.startsWith('http') ? image : `${origin}${href(image)}`;
 
 const personSchema = {

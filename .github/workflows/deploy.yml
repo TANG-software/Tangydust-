@@ -38,7 +38,7 @@ jobs:
           BASE_PATH: /${{ github.event.repository.name }}/
           # Canonical URLs point at the primary host, so search engines
           # treat the Netlify copy and this one as a single site.
-          SITE_URL: ${{ vars.SITE_URL || 'https://tangydust.netlify.app' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://tangydust.onrender.com' }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

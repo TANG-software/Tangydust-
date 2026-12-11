@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: tangydust
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    pullRequestPreviewsEnabled: true
+    envVars:
+      # Render injects RENDER_EXTERNAL_URL automatically, which the build uses
+      # for canonical URLs. Set SITE_URL only for a custom domain.
+      - key: NODE_VERSION
+        value: "20"

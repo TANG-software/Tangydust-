@@ -3,8 +3,7 @@
 The personal site of **tangydust** (Nirvan) — a 14-year-old self-taught developer in India
 who builds free software on his own.
 
-Live at **[tangydust.netlify.app](https://tangydust.netlify.app)** and on
-**[GitHub Pages](https://tang-software.github.io/Tangydust/)**.
+Deployed on **Render** as a static site. The build also works on GitHub Pages and Netlify.
 
 ## What's in here
 
@@ -14,7 +13,7 @@ Live at **[tangydust.netlify.app](https://tangydust.netlify.app)** and on
 | `/projects/metangy` | Case study: AI health assistant in 50+ languages |
 | `/projects/vitar-edit` | Case study: browser video editor, no watermark |
 | `/about` | The person behind the projects |
-| `/404` | Not found |
+| `/404` | Not found (served automatically by Render) |
 
 ## Stack
 
@@ -22,6 +21,35 @@ Live at **[tangydust.netlify.app](https://tangydust.netlify.app)** and on
 - Self-hosted webfonts (Instrument Serif, Inter, JetBrains Mono) — no third-party requests
 - CSS-drawn app previews instead of screenshots — instant load, sharp on every screen
 - `@astrojs/sitemap` for `sitemap-index.xml`
+
+## Deploying to Render
+
+**Blueprint (recommended):** in the Render dashboard choose *New → Blueprint* and point it at
+this repo. `render.yaml` sets everything up:
+
+- build command `npm ci && npm run build`
+- publish directory `dist`
+- Node 20
+
+**Manual:** *New → Static Site*, connect this repo, then set
+
+| Setting | Value |
+| --- | --- |
+| Build Command | `npm ci && npm run build` |
+| Publish Directory | `dist` |
+| Environment variable | `NODE_VERSION` = `20` |
+
+### Canonical URLs
+
+The build uses `RENDER_EXTERNAL_URL`, which Render injects automatically, so canonical
+links, the sitemap and Open Graph tags point at your real URL on the first deploy with no
+configuration.
+
+To use a **custom domain**, add an environment variable `SITE_URL` set to the full URL
+(e.g. `https://tangydust.com`) and redeploy. That value wins over everything else.
+
+`public/_headers` sets security and cache headers. `public/_redirects` handles `/work` and
+`/projects` → `/#work`.
 
 ## SEO
 
@@ -40,15 +68,11 @@ npm run build    # static output in dist/
 npm run preview
 ```
 
-## Deploying
+## Other hosts
 
-**Netlify** — connect this repo; `netlify.toml` sets the build command and publish directory.
-
-**GitHub Pages** — push to `main`; `.github/workflows/deploy.yml` builds with
-`BASE_PATH=/Tangydust/` and publishes. Enable *Settings → Pages → Source: GitHub Actions* once.
-
-The `SITE_URL` environment variable controls canonical links and the sitemap. It defaults to
-the Netlify domain, so both hosts point search engines at one address.
+- **GitHub Pages** — `.github/workflows/deploy.yml` builds with `BASE_PATH=/<repo>/` and
+  publishes. Enable *Settings → Pages → Source: GitHub Actions* once.
+- **Netlify** — `netlify.toml` sets the build command and publish directory.
 
 ## Licence
 

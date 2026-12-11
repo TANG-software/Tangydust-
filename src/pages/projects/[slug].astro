@@ -18,7 +18,7 @@ const { project } = Astro.props;
 const previews: Record<string, any> = { metangy: PreviewMetangy, 'vitar-edit': PreviewVitar };
 const Preview = previews[project.slug];
 
-const origin = (Astro.site ?? new URL('https://tangydust.netlify.app')).origin;
+const origin = (Astro.site ?? new URL('https://tangydust.onrender.com')).origin;
 const canonical = `${origin}${href(`/projects/${project.slug}`)}`;
 const other = projects.find((p) => p.slug !== project.slug)!;
 
