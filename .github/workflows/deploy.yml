@@ -34,7 +34,8 @@ jobs:
         run: npm run build
         env:
           # GitHub Pages serves the site from /<repo>/, so assets need that prefix.
-          BASE_PATH: /Tangydust/
+          # Derived from the repo name so renaming the repo does not break the build.
+          BASE_PATH: /${{ github.event.repository.name }}/
           # Canonical URLs point at the primary host, so search engines
           # treat the Netlify copy and this one as a single site.
           SITE_URL: ${{ vars.SITE_URL || 'https://tangydust.netlify.app' }}
