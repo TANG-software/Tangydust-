@@ -16,38 +16,42 @@ const itemList = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   name: 'Projects by tangydust',
+  itemListOrder: 'https://schema.org/ItemListOrderDescending',
+  numberOfItems: projects.length,
   itemListElement: projects.map((p, i) => ({
     '@type': 'ListItem',
     position: i + 1,
     name: p.name,
     description: p.summary,
-    url: `${origin}${href(`/projects/${p.slug}`)}`,
+    url: `${origin}${href(`/${p.slug}`)}`,
   })),
 };
 ---
 
 <Base
   title="tangydust — 14-year-old developer building free software"
-  description="I'm tangydust (Nirvan), a 14-year-old self-taught developer in India. I build free web apps on my own: Metangy, an AI health assistant in 50+ languages, and Vitar Edit, a browser video editor with no watermark."
+  description="I'm tangydust (Nirvan), a 14-year-old self-taught developer in India. Every project I've shipped, newest first: Metangy, an AI health assistant in 50+ languages, and Vitar Edit, a browser video editor with no watermark."
   jsonLd={[itemList]}
 >
   <!-- ============ HERO ============ -->
-  <section class="hero">
+  <section class="hero" id="parallax-root">
     <div class="container hero__grid">
-      <div class="hero__copy reveal">
-        <span class="eyebrow">14 · India · building in public</span>
+      <div class="hero__copy">
+        <span class="eyebrow reveal">14 · India · building in public</span>
 
-        <h1>Free software,<br />built by a<br /><span class="italic-accent">14-year-old.</span></h1>
+        <h1 class="reveal" style="--d:60ms">
+          Free software,<br />built by a<br /><span class="italic-accent">14-year-old.</span>
+        </h1>
 
-        <p class="hero__sub">
+        <p class="hero__sub reveal" style="--d:140ms">
           I'm <strong>tangydust</strong> — Nirvan. I design, write and ship web apps on my own,
           mostly after school. Two are live right now: an AI health assistant that answers in
           50+ languages, and a video editor that runs in a browser tab.
         </p>
 
-        <div class="hero__cta">
-          <a class="btn" href={href('/#work')}>
-            See the work
+        <div class="hero__cta reveal" style="--d:220ms">
+          <a class="btn" href={href('/#projects')}>
+            See the projects
             <svg class="btn__arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"
               ><path
                 d="M5 12h14M13 6l6 6-6 6"
@@ -60,18 +64,18 @@ const itemList = {
           <a class="btn btn--ghost" href={href('/about')}>About me</a>
         </div>
 
-        <div class="hero__badges">
-          <span class="chip"><span class="chip__dot"></span>2 apps live</span>
+        <div class="hero__badges reveal" style="--d:300ms">
+          <span class="chip"><span class="chip__dot"></span>{projects.length} projects live</span>
           <span class="chip">No ads, ever</span>
           <span class="chip">All code on GitHub</span>
         </div>
       </div>
 
-      <div class="hero__visual reveal">
-        <div class="hero__window-a">
+      <div class="hero__visual reveal" style="--d:180ms">
+        <div class="hero__window-a" data-parallax="0.6">
           <PreviewVitar />
         </div>
-        <div class="hero__window-b">
+        <div class="hero__window-b" data-parallax="1.2">
           <PreviewMetangy />
         </div>
       </div>
@@ -80,19 +84,19 @@ const itemList = {
     <div class="container">
       <div class="stats reveal">
         <div class="stat">
-          <div class="stat__value">14</div>
+          <div class="stat__value" data-count="14">14</div>
           <div class="stat__label">Years old</div>
         </div>
         <div class="stat">
-          <div class="stat__value">2</div>
+          <div class="stat__value" data-count="2">2</div>
           <div class="stat__label">Apps shipped and live</div>
         </div>
         <div class="stat">
-          <div class="stat__value">50+</div>
+          <div class="stat__value" data-count="50" data-suffix="+">50+</div>
           <div class="stat__label">Languages supported</div>
         </div>
         <div class="stat">
-          <div class="stat__value">167</div>
+          <div class="stat__value" data-count="167">167</div>
           <div class="stat__label">Health topics curated</div>
         </div>
       </div>
@@ -110,17 +114,20 @@ const itemList = {
     </div>
   </div>
 
-  <!-- ============ WORK ============ -->
-  <section class="section" id="work">
+  <!-- ============ PROJECTS (newest first) ============ -->
+  <section class="section" id="projects">
     <div class="container">
       <div class="section-head reveal">
         <div>
-          <span class="eyebrow">Selected work</span>
-          <h2 class="h2" style="margin-top:0.8rem">Two things,<br />built properly.</h2>
+          <span class="eyebrow">The projects</span>
+          <h2 class="h2" style="margin-top:0.8rem">
+            Everything I've<br />shipped so far.
+          </h2>
         </div>
         <p>
-          Both are free, both work on a phone, and neither one asks you to make an account
-          before it does anything useful.
+          Newest first. Each one has its own page with what it does, how it works and what it
+          took to build. Both are free, both work on a phone, and neither asks you to make an
+          account.
         </p>
       </div>
 
@@ -131,43 +138,61 @@ const itemList = {
             return (
               <article
                 class="project-card reveal"
-                style={`--card-glow:${p.accentSoft}`}
+                style={`--card-glow:${p.accentSoft};--d:${i * 90}ms`}
+                data-tilt
               >
                 <div class="project-card__body">
-                  <span class="project-card__index">
-                    {String(i + 1).padStart(2, '0')} — {p.kicker}
-                  </span>
+                  <div class="project-card__top">
+                    <span class="project-card__index">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span class="project-card__date">{p.displayDate}</span>
+                    {i === 0 && <span class="latest-badge">Latest</span>}
+                  </div>
+
                   <h3 class="project-card__title">{p.name}</h3>
+                  <p class="project-card__kicker">{p.kicker}</p>
                   <p class="project-card__tagline">{p.summary}</p>
+
                   <div class="project-card__meta">
                     <span class="tag">{p.status}</span>
-                    <span class="tag">{p.year}</span>
-                    {p.stats.slice(0, 2).map((s) => (
+                    {p.stats.slice(0, 3).map((s) => (
                       <span class="tag">
-                        {s.value} {s.label.toLowerCase()}
+                        {s.value} {s.label}
                       </span>
                     ))}
                   </div>
+
                   <div class="project-card__links">
-                    <a class="btn btn--sm" href={href(`/projects/${p.slug}`)}>
-                      Read the case study
-                    </a>
-                    <a
-                      class="btn btn--ghost btn--sm"
-                      href={p.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Open live site
-                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true"
+                    <a class="btn btn--sm" href={href(`/${p.slug}`)}>
+                      Open the project
+                      <svg class="btn__arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"
                         ><path
-                          d="M7 17 17 7M17 7H9M17 7v8"
+                          d="M5 12h14M13 6l6 6-6 6"
                           stroke="currentColor"
                           stroke-width="2"
                           stroke-linecap="round"
                           stroke-linejoin="round"></path></svg
                       >
                     </a>
+                    {p.url && (
+                      <a
+                        class="btn btn--ghost btn--sm"
+                        href={p.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Open live site
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true"
+                          ><path
+                            d="M7 17 17 7M17 7H9M17 7v8"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"></path></svg
+                        >
+                      </a>
+                    )}
                   </div>
                 </div>
 
@@ -179,6 +204,11 @@ const itemList = {
           })
         }
       </div>
+
+      <p class="work__note reveal">
+        More projects are in progress. They get a page here once they are ready to be used,
+        not before.
+      </p>
     </div>
   </section>
 

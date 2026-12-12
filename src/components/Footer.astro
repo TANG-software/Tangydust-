@@ -24,7 +24,7 @@ const year = new Date().getFullYear();
           <h4>Work</h4>
           {
             projects.map((p) => (
-              <a href={href(`/projects/${p.slug}`)}>{p.name}</a>
+              <a href={href(`/${p.slug}`)}>{p.name}</a>
             ))
           }
         </div>

@@ -9,11 +9,34 @@ Deployed on **Render** as a static site. The build also works on GitHub Pages an
 
 | Route | Page |
 | --- | --- |
-| `/` | Home — hero, stats, selected work, principles, timeline, contact |
-| `/projects/metangy` | Case study: AI health assistant in 50+ languages |
-| `/projects/vitar-edit` | Case study: browser video editor, no watermark |
+| `/` | Home — hero, stats, every project newest-first, principles, timeline, contact |
+| `/vitar-edit` | Project page: browser video editor, no watermark |
+| `/metangy` | Project page: AI health assistant in 50+ languages |
 | `/about` | The person behind the projects |
 | `/404` | Not found (served automatically by Render) |
+
+Old `/projects/<slug>` URLs 301 to the new root-level ones — see `public/_redirects`.
+
+## Adding a project
+
+Everything is driven by `src/data/site.ts`. Add one object to `rawProjects` and the site
+builds a page at `/<slug>` plus a card on the home page, in date order, with no other
+edits:
+
+```ts
+{
+  slug: 'my-project',        // becomes /my-project
+  name: 'My Project',
+  date: '2026-12-20',        // ISO — newest sorts to the top
+  displayDate: 'December 2026',
+  tagline: 'One line, no full stop.',
+  summary: 'Two or three sentences for the card and the meta description.',
+  url: 'https://…',          // optional live link
+  repoUrl: 'https://…',      // optional, only if the repo is public
+  features: [], howItWorks: [], stats: [], tech: [], story: [],
+  ogImage: '/og/og-default.jpg',
+}
+```
 
 ## Stack
 

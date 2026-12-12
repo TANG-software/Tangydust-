@@ -117,6 +117,7 @@ const schemas = [personSchema, websiteSchema, ...jsonLd];
   </head>
 
   <body>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
     <a class="skip" href="#main">Skip to content</a>
     <Header />
     <main id="main">
@@ -126,32 +127,111 @@ const schemas = [personSchema, websiteSchema, ...jsonLd];
 
     <script is:inline>
       (() => {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+        /* ---------- scroll progress bar ---------- */
+        const bar = document.getElementById('scrollProgress');
+        if (bar) {
+          const paint = () => {
+            const el = document.documentElement;
+            const max = el.scrollHeight - el.clientHeight;
+            bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(el.scrollTop / max, 1) : 0) + ')';
+          };
+          paint();
+          window.addEventListener('scroll', paint, { passive: true });
+          window.addEventListener('resize', paint);
+        }
+
+        /* ---------- reveal on scroll ---------- */
         const els = document.querySelectorAll('.reveal');
         if (!('IntersectionObserver' in window)) {
           els.forEach((el) => el.classList.add('is-in'));
-          return;
+        } else {
+          const io = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((e) => {
+                if (e.isIntersecting) {
+                  e.target.classList.add('is-in');
+                  io.unobserve(e.target);
+                }
+              });
+            },
+            { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+          );
+          els.forEach((el) => io.observe(el));
         }
-        const io = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((e) => {
-              if (e.isIntersecting) {
-                e.target.classList.add('is-in');
-                io.unobserve(e.target);
-              }
-            });
-          },
-          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
-        );
-        els.forEach((el) => io.observe(el));
 
-        // pointer-follow glow on project cards
+        /* ---------- count-up numbers ---------- */
+        const counters = document.querySelectorAll('[data-count]');
+        if (counters.length && 'IntersectionObserver' in window && !reduce) {
+          const count = (el) => {
+            const target = Number(el.dataset.count);
+            const suffix = el.dataset.suffix || '';
+            if (!Number.isFinite(target)) return;
+            const start = performance.now();
+            const step = (now) => {
+              const p = Math.min((now - start) / 1100, 1);
+              const eased = 1 - Math.pow(1 - p, 3);
+              el.textContent = Math.round(target * eased) + suffix;
+              if (p < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+          };
+          const cio = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((e) => {
+                if (e.isIntersecting) {
+                  count(e.target);
+                  cio.unobserve(e.target);
+                }
+              });
+            },
+            { threshold: 0.6 }
+          );
+          counters.forEach((c) => cio.observe(c));
+        }
+
+        /* ---------- card glow + 3D tilt ---------- */
         document.querySelectorAll('.project-card').forEach((card) => {
           card.addEventListener('pointermove', (ev) => {
             const r = card.getBoundingClientRect();
-            card.style.setProperty('--mx', ((ev.clientX - r.left) / r.width) * 100 + '%');
-            card.style.setProperty('--my', ((ev.clientY - r.top) / r.height) * 100 + '%');
+            const x = (ev.clientX - r.left) / r.width;
+            const y = (ev.clientY - r.top) / r.height;
+            card.style.setProperty('--mx', x * 100 + '%');
+            card.style.setProperty('--my', y * 100 + '%');
+            if (fine && !reduce) {
+              card.style.setProperty('--rx', ((0.5 - y) * 2.6).toFixed(2) + 'deg');
+              card.style.setProperty('--ry', ((x - 0.5) * 2.6).toFixed(2) + 'deg');
+            }
+          });
+          card.addEventListener('pointerleave', () => {
+            card.style.setProperty('--rx', '0deg');
+            card.style.setProperty('--ry', '0deg');
           });
         });
+
+        /* ---------- hero parallax ---------- */
+        const root = document.getElementById('parallax-root');
+        if (root && fine && !reduce) {
+          const layers = root.querySelectorAll('[data-parallax]');
+          root.addEventListener('pointermove', (ev) => {
+            const r = root.getBoundingClientRect();
+            const dx = (ev.clientX - r.left) / r.width - 0.5;
+            const dy = (ev.clientY - r.top) / r.height - 0.5;
+            layers.forEach((l) => {
+              const k = Number(l.dataset.parallax) || 1;
+              l.style.setProperty('--px', (dx * k * -9).toFixed(2) + 'px');
+              l.style.setProperty('--py', (dy * k * -9).toFixed(2) + 'px');
+            });
+          });
+          root.addEventListener('pointerleave', () => {
+            layers.forEach((l) => {
+              l.style.setProperty('--px', '0px');
+              l.style.setProperty('--py', '0px');
+            });
+          });
+        }
       })();
     </script>
   </body>
