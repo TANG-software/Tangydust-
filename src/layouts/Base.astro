@@ -77,6 +77,10 @@ const schemas = [personSchema, websiteSchema, ...jsonLd];
       name="robots"
       content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}
     />
+    <meta
+      name="google-site-verification"
+      content="MtnEAwA9eFfiZQPpDWiFbzvBhfnermpFjuGy45jSZTM"
+    />
     <meta name="author" content={`${site.realName} (${site.name})`} />
     <meta name="keywords" content={site.keywords.join(', ')} />
     <meta name="theme-color" content="#08070a" />
