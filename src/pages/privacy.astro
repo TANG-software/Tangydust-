@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/url';
+import { site } from '../data/site';
+
+const updated = '12 December 2026';
+---
+
+<Base
+  title="Privacy — tangydust"
+  description="What this site does and does not collect. No cookies, no analytics, no accounts, no third-party trackers — this page explains exactly what happens to your data."
+>
+  <section class="project-hero">
+    <div class="container">
+      <span class="eyebrow">Legal</span>
+      <h1 class="reveal">Privacy</h1>
+      <p class="project-hero__tagline reveal">
+        This site collects nothing about you. Here is exactly what that means, in plain words.
+      </p>
+      <p class="policy__meta reveal" style="margin-top:1.4rem">Last updated {updated}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="policy reveal">
+        <h2>What this site is</h2>
+        <p>
+          tangydust is a personal site. It is a set of static pages — HTML, CSS and a small
+          amount of JavaScript. There is no server-side application, no database, and no user
+          accounts. Nobody can sign in here, because there is nothing to sign in to.
+        </p>
+
+        <h2>What this site does not collect</h2>
+        <p>To be specific, this site has none of the following:</p>
+        <ul>
+          <li><strong>No cookies.</strong> Not for preferences, not for sessions, not for anything.</li>
+          <li><strong>No analytics.</strong> No Google Analytics, no Plausible, no counters of any kind.</li>
+          <li><strong>No tracking pixels</strong> or advertising tags.</li>
+          <li><strong>No accounts, forms or sign-ups.</strong> There is no form on this site that sends data anywhere.</li>
+          <li><strong>No third-party requests.</strong> Fonts are served from this domain, not from Google Fonts. There are no embedded videos, no social widgets, no CDN scripts.</li>
+          <li><strong>No advertising</strong> and nothing sold to advertisers.</li>
+        </ul>
+        <p>
+          Because no third-party scripts run here, no other company can see that you visited
+          this page.
+        </p>
+
+        <h2>What the hosting provider records</h2>
+        <p>
+          This site is hosted on Render. Like any web host, Render's servers record the requests
+          they receive in access logs — typically your IP address, browser user agent, the page
+          requested and the time. This is standard infrastructure logging used to keep the
+          service running and to defend against abuse. I do not read those logs to build a
+          profile of visitors, and they are not linked to any identity.
+        </p>
+
+        <h2>If you email me</h2>
+        <p>
+          The contact address on this site is <a href={`mailto:${site.email}`}>{site.email}</a>.
+          If you write to it, I receive your email address and whatever you put in the message.
+          It sits in an ordinary mailbox and I use it only to reply to you. I do not add anyone
+          to a mailing list, and I do not share or sell it. Ask me to delete an email thread and
+          I will.
+        </p>
+
+        <h2>The apps this site links to</h2>
+        <p>
+          This site describes two separate applications. They are their own products with their
+          own behaviour, and the privacy terms above apply only to this website:
+        </p>
+        <ul>
+          <li>
+            <strong>Vitar Edit</strong> — editing and export happen entirely on your own device.
+            Your footage is never uploaded, and projects stay in your browser's storage or your
+            own Google Drive.
+          </li>
+          <li>
+            <strong>Metangy</strong> — a health assistant. Anything you type or photograph is
+            sent to it in order to answer you, so treat it as you would any online service. It
+            gives general health information, never a diagnosis. In an emergency, call 112 in
+            India rather than asking an app.
+          </li>
+        </ul>
+
+        <h2>Children</h2>
+        <p>
+          This site is not directed at children and collects no personal data from anyone,
+          including children. There is nothing here to sign up for.
+        </p>
+
+        <h2>Your rights</h2>
+        <p>
+          Because this site stores no personal data about visitors, there is generally nothing
+          to access, correct or delete. The one exception is email you have chosen to send me —
+          ask and I will delete it.
+        </p>
+
+        <h2>Changes to this page</h2>
+        <p>
+          If this site ever starts doing something new — adding analytics, or a contact form
+          that stores submissions — this page will say so before it happens, and the date at the
+          top will change.
+        </p>
+
+        <h2>Contact</h2>
+        <p>
+          Questions about any of this: <a href={`mailto:${site.email}`}>{site.email}</a>.
+        </p>
+      </div>
+
+      <div style="margin-top:2.5rem">
+        <a class="btn btn--ghost btn--sm" href={href('/')}>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"
+            ><path
+              d="M19 12H5M11 18l-6-6 6-6"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path></svg
+          >
+          Back to home
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

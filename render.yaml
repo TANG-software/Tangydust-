@@ -9,4 +9,4 @@ services:
       # Render injects RENDER_EXTERNAL_URL automatically, which the build uses
       # for canonical URLs. Set SITE_URL only for a custom domain.
       - key: NODE_VERSION
-        value: "20"
+        value: "22"

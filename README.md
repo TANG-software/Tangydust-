@@ -13,6 +13,7 @@ Deployed on **Render** as a static site. The build also works on GitHub Pages an
 | `/vitar-edit` | Project page: browser video editor, no watermark |
 | `/metangy` | Project page: AI health assistant in 50+ languages |
 | `/about` | The person behind the projects |
+| `/privacy` | Privacy policy — what the site does and does not collect |
 | `/404` | Not found (served automatically by Render) |
 
 Old `/projects/<slug>` URLs 301 to the new root-level ones — see `public/_redirects`.
@@ -40,10 +41,41 @@ edits:
 
 ## Stack
 
-- **[Astro 5](https://astro.build)** — static output, zero JavaScript by default
+- **[Astro 7](https://astro.build)** — static output, zero JavaScript by default
+- **Node 22+** — required by Astro 6 and 7 (`engines` in `package.json`)
 - Self-hosted webfonts (Instrument Serif, Inter, JetBrains Mono) — no third-party requests
 - CSS-drawn app previews instead of screenshots — instant load, sharp on every screen
 - `@astrojs/sitemap` for `sitemap-index.xml`
+
+## Security
+
+`public/_headers` sets, on every response:
+
+- `Content-Security-Policy` — `script-src 'self'` plus SHA-256 hashes for the three inline
+  scripts. No `unsafe-inline` for scripts, no third-party origins allowed at all.
+- `Strict-Transport-Security`, `X-Content-Type-Options`, `Referrer-Policy`,
+  `X-Frame-Options`, `frame-ancestors 'none'`, `Permissions-Policy`
+
+**If you edit an inline `<script>` in `src/layouts/Base.astro` or `src/components/Header.astro`,
+its hash changes and the CSP will block it** — the page will render but animations stop.
+Recompute the hashes with:
+
+```bash
+npm run build
+python3 - <<'PY'
+import re, hashlib, base64
+h = open('dist/index.html', encoding='utf-8').read()
+for a, b in re.findall(r'<script([^>]*)>(.*?)</script>', h, re.S):
+    if 'application/ld+json' in a or 'src=' in a:
+        continue
+    print("'sha256-%s'" % base64.b64encode(hashlib.sha256(b.encode()).digest()).decode())
+PY
+```
+
+Then paste the three values into the `script-src` line in `public/_headers`.
+
+`npm audit` reports 0 vulnerabilities. `css-what` is pinned to `^8.1.0` via `overrides` to
+keep a patched version under Astro's SVG tooling.
 
 ## Deploying to Render
 

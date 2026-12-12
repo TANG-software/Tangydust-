@@ -1382,3 +1382,77 @@ h4 {
 .stat-row__value {
   font-variant-numeric: tabular-nums;
 }
+
+/* ---------- privacy policy ---------- */
+.policy {
+  max-width: 68ch;
+}
+
+.policy h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-top: 2.5rem;
+  margin-bottom: 0.7rem;
+  color: var(--text);
+}
+
+.policy h2:first-child {
+  margin-top: 0;
+}
+
+.policy p,
+.policy li {
+  color: var(--muted);
+  line-height: 1.78;
+  font-size: 0.98rem;
+}
+
+.policy ul {
+  list-style: none;
+  padding-left: 0;
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.9rem 0;
+}
+
+.policy li {
+  position: relative;
+  padding-left: 1.35rem;
+}
+
+.policy li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 6px;
+  height: 1px;
+  background: var(--dust);
+  opacity: 0.8;
+}
+
+.policy strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.policy a {
+  color: var(--dust);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.policy a:hover {
+  color: var(--dust-deep);
+}
+
+.policy__meta {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
