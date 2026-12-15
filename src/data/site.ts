@@ -210,6 +210,18 @@ export const projects: Project[] = [...rawProjects].sort(
 
 export const latestProject = projects[0];
 
+/** What has been built, by kind. Edit these numbers as more ships. */
+export const buildBreakdown = [
+  { label: 'Apps', value: 6 },
+  { label: 'Algorithms', value: 3 },
+  { label: 'Websites', value: 5 },
+];
+
+export const totalBuilt = buildBreakdown.reduce((sum, item) => sum + item.value, 0);
+
+/** How many of those are live and open to anyone right now. */
+export const totalPublished = projects.length;
+
 export const stack = [
   'TypeScript',
   'JavaScript',

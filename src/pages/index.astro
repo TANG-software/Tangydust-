@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PreviewMetangy from '../components/PreviewMetangy.astro';
 import PreviewVitar from '../components/PreviewVitar.astro';
 import { href } from '../lib/url';
-import { site, projects, stack, principles, timeline } from '../data/site';
+import { site, projects, stack, principles, timeline, buildBreakdown, totalBuilt, totalPublished } from '../data/site';
 
 const previews: Record<string, any> = {
   metangy: PreviewMetangy,
@@ -88,8 +88,8 @@ const itemList = {
           <div class="stat__label">Years old</div>
         </div>
         <div class="stat">
-          <div class="stat__value" data-count="2">2</div>
-          <div class="stat__label">Apps shipped and live</div>
+          <div class="stat__value" data-count={totalPublished}>{totalPublished}</div>
+          <div class="stat__label">Live and public now</div>
         </div>
         <div class="stat">
           <div class="stat__value" data-count="50" data-suffix="+">50+</div>
@@ -209,6 +209,76 @@ const itemList = {
         More projects are in progress. They get a page here once they are ready to be used,
         not before.
       </p>
+    </div>
+  </section>
+
+  <!-- ============ THE TALLY ============ -->
+  <section class="section section--tight" id="built">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">The tally</span>
+          <h2 class="h2" style="margin-top:0.8rem">
+            Six apps. Three<br />algorithms. Five sites.
+          </h2>
+        </div>
+        <p>
+          Everything below was written by me, alone, mostly after school. Some of it is live,
+          some of it is still being built — but all of it exists and runs.
+        </p>
+      </div>
+
+      <div class="tally reveal">
+        {
+          buildBreakdown.map((item) => (
+            <div class="tally__item">
+              <span class="tally__num" data-count={item.value}>
+                {item.value}
+              </span>
+              <span class="tally__label">{item.label}</span>
+            </div>
+          ))
+        }
+        <div class="tally__item tally__item--total">
+          <span class="tally__num" data-count={totalBuilt}>{totalBuilt}</span>
+          <span class="tally__label">Built in total</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PUBLICLY AVAILABLE ============ -->
+  <section class="section section--tight" id="public">
+    <div class="container split">
+      <div class="reveal">
+        <span class="eyebrow">Out in public</span>
+        <h2 class="h2" style="margin-top:0.8rem">
+          {totalPublished} of {totalBuilt}<br />are live.
+        </h2>
+        <p class="lead" style="margin-top:1.2rem;font-size:0.98rem">
+          Published means anyone can open it right now — free, no account, no waiting list.
+          The rest are built but not public yet. Each one gets its own page here when it goes
+          live, not before.
+        </p>
+      </div>
+
+      <div class="reveal">
+        <div
+          class="meter"
+          role="img"
+          aria-label={`${totalPublished} of ${totalBuilt} projects are publicly available`}
+        >
+          {
+            Array.from({ length: totalBuilt }).map((_, i) => (
+              <span class:list={['meter__seg', i < totalPublished && 'is-on']} />
+            ))
+          }
+        </div>
+        <div class="meter__legend">
+          <span><i class="legend-dot legend-dot--on"></i>{totalPublished} public</span>
+          <span><i class="legend-dot legend-dot--off"></i>{totalBuilt - totalPublished} not published</span>
+        </div>
+      </div>
     </div>
   </section>
 
