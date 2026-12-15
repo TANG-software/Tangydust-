@@ -1572,3 +1572,20 @@ h4 {
 section[id] {
   scroll-margin-top: 84px;
 }
+
+/* ---------- logo lockup in header / footer ---------- */
+.brand__logo {
+  height: 30px;
+  width: auto;
+  display: block;
+}
+
+.brand__logo--footer {
+  height: 36px;
+}
+
+@media (max-width: 800px) {
+  .brand__logo {
+    height: 25px;
+  }
+}

@@ -14,8 +14,13 @@ const links = [
 <header class="site-header" id="siteHeader">
   <div class="container header__inner">
     <a class="brand" href={href('/')} aria-label={`${site.name} — home`}>
-      <span class="brand__mark" aria-hidden="true">t</span>
-      <span>tangydust</span>
+      <img
+        class="brand__logo"
+        src={href('/tangydust-logo.svg')}
+        alt="tangydust"
+        width="782"
+        height="252"
+      />
     </a>
 
     <nav class="nav" aria-label="Primary">

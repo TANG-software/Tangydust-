@@ -10,8 +10,13 @@ const year = new Date().getFullYear();
     <div class="footer__grid">
       <div>
         <a class="brand" href={href('/')}>
-          <span class="brand__mark" aria-hidden="true">t</span>
-          <span>tangydust</span>
+          <img
+            class="brand__logo brand__logo--footer"
+            src={href('/tangydust-logo.svg')}
+            alt="tangydust"
+            width="782"
+            height="252"
+          />
         </a>
         <p class="footer__note">
           Free software built by one 14-year-old, mostly after school. No ads, no
