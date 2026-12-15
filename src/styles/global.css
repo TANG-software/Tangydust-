@@ -1575,17 +1575,17 @@ section[id] {
 
 /* ---------- logo lockup in header / footer ---------- */
 .brand__logo {
-  height: 30px;
+  height: 32px;
   width: auto;
   display: block;
 }
 
 .brand__logo--footer {
-  height: 36px;
+  height: 38px;
 }
 
 @media (max-width: 800px) {
   .brand__logo {
-    height: 25px;
+    height: 26px;
   }
 }
